@@ -14,6 +14,18 @@ API.interceptors.request.use((config) => {
     return config;
 });
 
+// Handle expired tokens automatically
+API.interceptors.response.use(
+    (response) => response,
+    (error) => {
+        if (error.response?.status === 401) {
+            localStorage.removeItem('access_token');
+            localStorage.removeItem('refresh_token');
+        }
+        return Promise.reject(error);
+    }
+);
+
 export const registerUser = async (userData) => {
     const response = await API.post('/register/', userData);
     return response.data;
@@ -24,7 +36,6 @@ export const loginUser = async (credentials) => {
     if (response.data.access) {
         localStorage.setItem('access_token', response.data.access);
         localStorage.setItem('refresh_token', response.data.refresh);
-        console.log('Token saved:', response.data.access);
     }
     return response.data;
 };
@@ -36,8 +47,6 @@ export const logoutUser = async () => {
 };
 
 export const getDashboard = async () => {
-    const token = localStorage.getItem('access_token');
-    console.log('Token being sent:', token);
     const response = await API.get('/dashboard/');
     return response.data;
 };

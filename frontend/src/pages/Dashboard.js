@@ -95,22 +95,6 @@ function Dashboard() {
                         </span>
                     </div>
                 </div>
-
-                <div style={styles.securityBox}>
-                    <h4 style={styles.infoTitle}>🔒 Security Status</h4>
-                    <div style={styles.securityItem}>
-                        ✅ Password is hashed with PBKDF2-SHA256
-                    </div>
-                    <div style={styles.securityItem}>
-                        ✅ Email and Phone are AES encrypted
-                    </div>
-                    <div style={styles.securityItem}>
-                        ✅ All queries use parameterized statements
-                    </div>
-                    <div style={styles.securityItem}>
-                        ✅ Data transmitted over secure connection
-                    </div>
-                </div>
             </div>
         </div>
     );
